@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --muted: 210 40% 94%;
+  --muted-foreground: 215 16% 40%;
+  --primary: 175 84% 27%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 36 88% 58%;
+  --accent-foreground: 24 75% 14%;
+  --border: 214 32% 88%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  min-height: 100vh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+input,
+select,
+textarea {
+  color-scheme: light;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.field {
+  @apply h-11 rounded-md border bg-white px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20;
+}
+
+.btn {
+  @apply inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-primary {
+  @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
+}
+
+.btn-secondary {
+  @apply btn border bg-white text-foreground hover:bg-muted;
+}
+
+.card {
+  @apply rounded-lg border bg-card text-card-foreground shadow-soft;
+}
+
+.status-pill {
+  @apply inline-flex rounded-full px-2.5 py-1 text-xs font-semibold;
+}
